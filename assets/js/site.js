@@ -3,7 +3,7 @@
 
 // skriv html og javascript så en bruger kan skrive navnet på en fodboldtklub, og trykke søg. brug   fetchJSONData(myTeam); hvor myTeam er det brugeren har skrevet.
 //kig på det data resultat i får tilbage og find ud af hvordan i vil vise det i DOMImplementation. i må gerne bruge AI
-    let myTeam="Liverpool";
+    let myTeam="AAb";
 
     function fetchJSONData(myClub) {
             fetch("https://www.thesportsdb.com/api/v1/json/123/searchteams.php?t=" + myClub)
@@ -15,7 +15,9 @@
                     return res.json();
                 })
                 .then((data) => 
-                      console.log(data))
+                      showData(data)
+            )
+               
                 .catch((error) => 
                        console.error("Unable to fetch data:", error));
         }
@@ -23,3 +25,10 @@
 
         // kalder fetch funktion og henter data for det hold der står i myTeam.
         fetchJSONData(myTeam);
+
+        function showData(myData){
+          console.log( myData.teams[0].strDescriptionEN);
+           
+
+
+        }
